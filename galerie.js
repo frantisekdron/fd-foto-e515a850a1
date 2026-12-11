@@ -247,6 +247,7 @@ function dlMenu(){
  $('all').onclick=()=>download(titles.flatMap((dir,k)=>shots.map(t=>({...t.versions[k],path:dir+'/'+t.versions[k].name}))),'Na_Zatorce_vse.zip')
 }
 function save(url,name){
+ if(!url.startsWith('blob:')){const frame=create('iframe');frame.title='Stažení fotografií';frame.hidden=true;frame.src=url;document.body.append(frame);setTimeout(()=>frame.remove(),3600000);return}
  const link=create('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
  if(url.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(url),120000)
 }
@@ -272,9 +273,9 @@ async function download(files,name){
      const deadline=ms=>{clearTimeout(timeout);timeout=setTimeout(()=>finish(Error('Timeout')),ms)};
      signal.addEventListener('abort',()=>finish(Error('Cancel')),{once:true});
      port1.onmessage=({data})=>{
-      if(data.url){started=true;save(data.url,name);deadline(90000)}
+      if(data.url){save(data.url,name);deadline(14000)}
       else if(data.cancelled){ctl.abort();finish(Error('Cancel'))}
-      else if(data.done)finish();else if(data.error)finish(Error('Download'));else{tick(data.n,data.total);deadline(240000)}
+      else if(data.done)finish();else if(data.error)finish(Error('Download'));else{started=true;tick(data.n,data.total);deadline(240000)}
      };
      deadline(4500);sw.postMessage({type:'zip',id,files,name,key},[port2])
     });
