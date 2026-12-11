@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f8f5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://fdr-e515a850a1.netlify.app; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FD Studio · Fotografie</title><link rel="icon" href="data:,"><link rel="stylesheet" href="galerie.css">
+<script type="module" src="galerie.js"></script>
+</head><body>
+<div id="lock"><div class="brand">FD STUDIO</div><p id="lockText">Otevírám galerii…</p><button id="retry" hidden>Zkusit znovu</button></div>
+<div id="app" hidden>
+<header>
+ <div class="identity"><div><div class="brand">FD STUDIO</div><h1 id="project"></h1></div></div>
+ <nav id="versions" aria-label="Verze fotografie"><button data-v="0">Originál</button><button data-v="1">1. úprava</button><button data-v="2">2. úprava</button></nav>
+ <div class="download"><button id="download" class="primary" aria-expanded="false" aria-controls="menu"><i data-i="download"></i>Stáhnout<i data-i="down"></i></button>
+ <div id="menu" hidden><div class="eyebrow">Plné rozlišení</div>
+ <button id="single"><i data-i="image"></i><span>Tato fotografie<small id="singleTitle"></small></span></button>
+ <div class="line"></div><div class="eyebrow">Celé sady · ZIP</div>
+ <div id="sets"></div><div class="line"></div><button id="all"><i data-i="archive"></i><span>Všechny tři sady<small id="allSize"></small></span></button></div>
+ </div>
+</header>
+<div id="workspace">
+<main>
+ <div id="stage">
+  <button id="prev" class="arr" aria-label="Předchozí fotografie" title="Předchozí fotografie (←)"><i data-i="left"></i></button>
+  <div id="frame">
+   <img id="shot" draggable="false" alt="">
+   <div id="split" hidden><img id="under" alt="" draggable="false"><span id="labelBefore"></span><span id="labelAfter"></span><div id="handle"><i data-i="split"></i></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="Poloha porovnání"></div>
+   <div id="pins"></div>
+   <button id="zoom" aria-label="Zvětšit fotografii" title="Zvětšit fotografii (F)"><i data-i="expand"></i></button>
+   <div id="loading">Načítám…</div>
+  </div>
+  <button id="next" class="arr" aria-label="Další fotografie" title="Další fotografie (→)"><i data-i="right"></i></button>
+ </div>
+ <div class="bar">
+  <div class="caption" aria-live="polite"><div id="counter"></div><h2 id="title"></h2></div>
+  <div class="actions">
+   <button id="compare" title="Porovnat s originálem"><i data-i="compare"></i><span>Porovnat</span></button>
+   <button id="comments" aria-expanded="false" aria-controls="panel"><i data-i="comment"></i>Komentáře<b id="count" hidden></b></button>
+   <button id="approve" aria-label="Schválit fotografii" title="Schválit fotografii"><i data-i="check"></i><span>OK</span></button>
+  </div>
+ </div>
+ <div id="rail" aria-label="Náhledy fotografií"></div>
+ <div class="extra"><span id="disclosure"></span><span id="summary"></span></div>
+</main>
+<aside id="panel" hidden>
+ <div class="toprow"><h3>Komentáře</h3><button id="close" aria-label="Zavřít komentáře"><i data-i="x"></i></button></div>
+ <p id="who"></p>
+ <div id="network" role="status" hidden></div>
+ <div id="draft"></div>
+ <div class="toprow"><button id="mark"><i data-i="pin"></i>Označit místo</button><button class="primary" id="send">Odeslat<i data-i="send"></i></button></div>
+ <div class="line"></div><div class="toprow"><strong id="past">Historie</strong><button id="refresh" title="Načíst komentáře" aria-label="Načíst komentáře"><i data-i="refresh"></i></button></div>
+ <div id="history"></div>
+</aside>
+</div>
+</div>
+<div role="status" id="notice" hidden></div>
+<div id="progress" hidden><span id="progressText"></span><button id="stop" aria-label="Zrušit stahování"><i data-i="x"></i></button><progress id="meter" max="100" value="0"></progress></div>
+</body></html>
