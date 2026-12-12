@@ -11,7 +11,7 @@ function icon(el,name){el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"
 document.querySelectorAll('i[data-i]').forEach(i=>icon(i,i.dataset.i));
 const labels=['Originál','1. úprava','2. úprava'],titles=['original','uprava_1','uprava_2'],tabs=[...$('versions').children],num=i=>String(i+1).padStart(2,'0'),compact=matchMedia('(max-width:740px)'),short=matchMedia('(max-width:930px)');
 let shots,plan,api,key,auth,scope,i=0,v=2,pair=false,mark=false,notes=[],loadingID=0,netID=0,toast,historyOn='',round=false,thumbVer=-1,ready=false,sending=false,approving=false;
-const shot=()=>shots[i],isPanel=()=>!$('panel').hidden,big=()=>document.body.classList.contains('big'),sel=()=>shot().versions[v],storeID=()=>scope+':'+shot().id+':'+v,group=(j=i,k=v)=>notes.filter(n=>n.photo===shots[j].id&&n.revision===k),approved=(j=i,k=v)=>group(j,k).some(n=>n.state==='approved'),comments=(j=i,k=v)=>group(j,k).filter(n=>n.state!=='approved').reverse();
+const rev=k=>[0,3,4][k],shot=()=>shots[i],isPanel=()=>!$('panel').hidden,big=()=>document.body.classList.contains('big'),sel=()=>shot().versions[v],storeID=()=>scope+':'+shot().id+':'+rev(v),group=(j=i,k=v)=>notes.filter(n=>n.photo===shots[j].id&&n.revision===rev(k)),approved=(j=i,k=v)=>group(j,k).some(n=>n.state==='approved'),comments=(j=i,k=v)=>group(j,k).filter(n=>n.state!=='approved').reverse();
 function notify(t,d=3400){clearTimeout(toast);$('notice').textContent=t;$('notice').hidden=false;toast=setTimeout(()=>$('notice').hidden=true,d)}
 function uiBusy(b){$('loading').hidden=!b;$('loading').textContent='Načítám…';$('frame').setAttribute('aria-busy',b)}
 function size(){
@@ -203,7 +203,7 @@ async function sync(){
 $('refresh').onclick=sync;
 $('send').onclick=async()=>{
  if(sending)return;
- const id=storeID(),rows=draft(id),photo=shot().id,revision=v,submit=rows.filter(n=>n.text.trim());
+ const id=storeID(),rows=draft(id),photo=shot().id,revision=rev(v),submit=rows.filter(n=>n.text.trim());
  const empty=rows.find(n=>n.point&&!n.text.trim());
  if(empty||!submit.length){focusRow((empty||rows[0]).id);notify(empty?'Doplňte komentář k bodu.':'Napište komentář.');return}
  sending=true;setMark(false);renderDraft();offline('');
@@ -220,7 +220,7 @@ $('send').onclick=async()=>{
  else notify(submit.length===1?'Uloženo.':'Komentáře jsou uložené.')
 };
 $('approve').onclick=async()=>{
- if(approving)return;const ok=approved(),photo=shot().id,revision=v;approving=true;renderNotes();
+ if(approving)return;const ok=approved(),photo=shot().id,revision=rev(v);approving=true;renderNotes();
  try{
   const result=await request({action:ok?'unapprove':'approve',photo,revision});
   ++netID;notes=notes.filter(n=>!(n.photo===photo&&n.revision===revision&&n.state==='approved'));if(!ok)notes.push(result.note);
@@ -295,7 +295,7 @@ async function init(){
   const c=await (await fetch('./config.json')).json();api=c.api;scope=c.slug;
   key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);
   auth=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('review:'+value))))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
-  plan=JSON.parse(new TextDecoder().decode(await read(key,'plan.bin')));shots=plan.shots;
+  plan=JSON.parse(new TextDecoder().decode(await read(key,'plan-c.bin')));shots=plan.shots;
   $('project').textContent=plan.title;document.title=plan.title+' · FD Studio';
   $('lock').hidden=true;$('app').hidden=false;ready=true;
   jump(0,2);sync();
