@@ -4,21 +4,14 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8f8f5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://fdr-e515a850a1.netlify.app; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>FD Studio · Fotografie</title><link rel="icon" href="data:,"><link rel="stylesheet" href="galerie.css?v=4">
-<script type="module" src="galerie.js?v=4"></script>
+<title>FD Studio · Fotografie</title><link rel="icon" href="data:,"><link rel="stylesheet" href="galerie.css?v=5">
+<script type="module" src="galerie.js?v=5"></script>
 </head><body>
 <div id="lock"><div class="brand">FD STUDIO</div><p id="lockText">Otevírám galerii…</p><button id="retry" hidden>Zkusit znovu</button></div>
 <div id="app" hidden>
 <header>
  <div class="identity"><div><div class="brand">FD STUDIO</div><h1 id="project"></h1></div></div>
- <nav id="versions" aria-label="Verze fotografie"><button data-v="0">Originál</button><button data-v="1">1. úprava</button><button data-v="2">2. úprava</button></nav>
- <div class="download"><button id="download" class="primary" aria-expanded="false" aria-controls="menu"><i data-i="download"></i>Stáhnout<i data-i="down"></i></button>
- <div id="menu" hidden><div class="eyebrow">Aktuální snímek</div>
- <button id="single"><i data-i="image"></i><span>Tato fotografie<small id="singleTitle"></small></span></button>
- <button id="nativePNG" hidden><i data-i="image"></i><span>Náhled bez zvětšení<small>PNG · 1 536 × 1 024 px</small></span></button>
- <div class="line"></div><div class="eyebrow">Celé sady · ZIP</div>
- <div id="sets"></div><div class="line"></div><button id="all"><i data-i="archive"></i><span>Všechny tři sady<small id="allSize"></small></span></button></div>
- </div>
+ <p class="hint"><i data-i="split"></i>Posunutím táhla porovnáte snímky</p>
 </header>
 <div id="workspace">
 <main>
@@ -26,7 +19,7 @@
   <button id="prev" class="arr" aria-label="Předchozí fotografie" title="Předchozí fotografie (←)"><i data-i="left"></i></button>
   <div id="frame">
    <img id="shot" draggable="false" alt="">
-   <div id="split" hidden><img id="under" alt="" draggable="false"><span id="labelBefore"></span><span id="labelAfter"></span><div id="handle"><i data-i="split"></i></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="Poloha porovnání"></div>
+   <div id="split" hidden><img id="under" alt="" draggable="false"><span id="labelBefore">Originál</span><span id="labelAfter">Úprava</span><div id="handle"><i data-i="split"></i></div><input id="slider" type="range" min="0" max="100" value="40" aria-label="Porovnání originálu a úpravy"></div>
    <div id="pins"></div>
    <button id="zoom" aria-label="Zvětšit fotografii" title="Zvětšit fotografii (F)"><i data-i="expand"></i></button>
    <div id="loading">Načítám…</div>
@@ -36,9 +29,20 @@
  <div class="bar">
   <div class="caption" aria-live="polite"><div id="counter"></div><h2 id="title"></h2></div>
   <div class="actions">
-   <button id="compare" title="Porovnat s originálem"><i data-i="compare"></i><span>Porovnat</span></button>
    <button id="comments" aria-expanded="false" aria-controls="panel"><i data-i="comment"></i>Komentáře<b id="count" hidden></b></button>
    <button id="approve" aria-label="Schválit fotografii" title="Schválit fotografii"><i data-i="check"></i><span>OK</span></button>
+   <div class="download">
+    <button id="download" class="primary" aria-expanded="false" aria-controls="menu"><i data-i="download"></i>Stáhnout</button>
+    <div id="menu" hidden>
+     <div class="eyebrow">Tato fotografie</div>
+     <button id="single"><i data-i="image"></i><span>Úprava<small id="singleTitle"></small></span></button>
+     <button id="beforeFile"><i data-i="image"></i><span>Originál<small id="beforeTitle"></small></span></button>
+     <button id="nativePNG" hidden><i data-i="image"></i><span>Náhled úpravy<small>PNG · 1 536 × 1 024 px</small></span></button>
+     <div class="line"></div><div class="eyebrow">Celá galerie · ZIP</div>
+     <div id="sets"></div>
+     <button id="all"><i data-i="archive"></i><span>Originály i úpravy<small id="allSize"></small></span></button>
+    </div>
+   </div>
   </div>
  </div>
  <div id="rail" aria-label="Náhledy fotografií"></div>
