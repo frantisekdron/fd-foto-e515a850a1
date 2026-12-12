@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8f8f5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://fdr-e515a850a1.netlify.app; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>FD Studio · Fotografie</title><link rel="icon" href="data:,"><link rel="stylesheet" href="galerie.css">
-<script type="module" src="galerie.js?v=3"></script>
+<title>FD Studio · Fotografie</title><link rel="icon" href="data:,"><link rel="stylesheet" href="galerie.css?v=4">
+<script type="module" src="galerie.js?v=4"></script>
 </head><body>
 <div id="lock"><div class="brand">FD STUDIO</div><p id="lockText">Otevírám galerii…</p><button id="retry" hidden>Zkusit znovu</button></div>
 <div id="app" hidden>
@@ -13,8 +13,9 @@
  <div class="identity"><div><div class="brand">FD STUDIO</div><h1 id="project"></h1></div></div>
  <nav id="versions" aria-label="Verze fotografie"><button data-v="0">Originál</button><button data-v="1">1. úprava</button><button data-v="2">2. úprava</button></nav>
  <div class="download"><button id="download" class="primary" aria-expanded="false" aria-controls="menu"><i data-i="download"></i>Stáhnout<i data-i="down"></i></button>
- <div id="menu" hidden><div class="eyebrow">Plné rozlišení</div>
+ <div id="menu" hidden><div class="eyebrow">Aktuální snímek</div>
  <button id="single"><i data-i="image"></i><span>Tato fotografie<small id="singleTitle"></small></span></button>
+ <button id="nativePNG" hidden><i data-i="image"></i><span>Náhled bez zvětšení<small>PNG · 1 536 × 1 024 px</small></span></button>
  <div class="line"></div><div class="eyebrow">Celé sady · ZIP</div>
  <div id="sets"></div><div class="line"></div><button id="all"><i data-i="archive"></i><span>Všechny tři sady<small id="allSize"></small></span></button></div>
  </div>

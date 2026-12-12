@@ -11,7 +11,7 @@ function icon(el,name){el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"
 document.querySelectorAll('i[data-i]').forEach(i=>icon(i,i.dataset.i));
 const labels=['Originál','1. úprava','2. úprava'],titles=['original','uprava_1','uprava_2'],tabs=[...$('versions').children],num=i=>String(i+1).padStart(2,'0'),compact=matchMedia('(max-width:740px)'),short=matchMedia('(max-width:930px)');
 let shots,plan,api,key,auth,scope,i=0,v=2,pair=false,mark=false,notes=[],loadingID=0,netID=0,toast,historyOn='',round=false,thumbVer=-1,ready=false,sending=false,approving=false;
-const rev=k=>[0,3,4][k],shot=()=>shots[i],isPanel=()=>!$('panel').hidden,big=()=>document.body.classList.contains('big'),sel=()=>shot().versions[v],storeID=()=>scope+':'+shot().id+':'+rev(v),group=(j=i,k=v)=>notes.filter(n=>n.photo===shots[j].id&&n.revision===rev(k)),approved=(j=i,k=v)=>group(j,k).some(n=>n.state==='approved'),comments=(j=i,k=v)=>group(j,k).filter(n=>n.state!=='approved').reverse();
+const rev=k=>[0,5,6][k],shot=()=>shots[i],isPanel=()=>!$('panel').hidden,big=()=>document.body.classList.contains('big'),sel=()=>shot().versions[v],storeID=()=>scope+':'+shot().id+':'+rev(v),group=(j=i,k=v)=>notes.filter(n=>n.photo===shots[j].id&&n.revision===rev(k)),approved=(j=i,k=v)=>group(j,k).some(n=>n.state==='approved'),comments=(j=i,k=v)=>group(j,k).filter(n=>n.state!=='approved').reverse();
 function notify(t,d=3400){clearTimeout(toast);$('notice').textContent=t;$('notice').hidden=false;toast=setTimeout(()=>$('notice').hidden=true,d)}
 function uiBusy(b){$('loading').hidden=!b;$('loading').textContent='Načítám…';$('frame').setAttribute('aria-busy',b)}
 function size(){
@@ -25,7 +25,7 @@ const cache=new Map();
 async function imgURL(f){
  if(cache.has(f))return cache.get(f);
  let p=read(key,f+'.bin').then(async data=>{
-  const url=URL.createObjectURL(new Blob([data],{type:'image/jpeg'}));
+  const url=URL.createObjectURL(new Blob([data],{type:data[0]===137?'image/png':'image/jpeg'}));
   const img=new Image();img.src=url;await img.decode();return url
  }).catch(e=>{cache.delete(f);throw e});cache.set(f,p);return p
 }
@@ -56,7 +56,7 @@ async function draw(){
  $('shot').alt=shot().title+' · '+labels[v];
  $('counter').innerHTML=num(i)+' <span>/ '+shots.length+'</span>';
  $('title').textContent=shot().title;
- $('disclosure').textContent=v?'Letní vizualizace · '+shot().width+' × '+shot().height+' px':'Původní fotografie · '+shot().width+' × '+shot().height+' px';
+ $('disclosure').textContent=v?(v===2?'Letní vizualizace · ':'Letní úprava · ')+shot().width+' × '+shot().height+' px':'Původní fotografie · '+shot().width+' × '+shot().height+' px';
  tabs.forEach((t,k)=>t.setAttribute('aria-pressed',v===k));setAttr('compare',pair);
  $('compare').title=pair?'Vypnout porovnání':'Porovnat s originálem';
  $('compare').querySelector('span').textContent=pair?'Zavřít':'Porovnat';
@@ -235,6 +235,14 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.download'))me
 const mb=n=>n>1e9?(n/1e9).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' GB':Math.round(n/1e6)+' MB';
 let downloading=null;
 function dlMenu(){
+ $('nativePNG').hidden=i!==0||v!==2;
+ $('nativePNG').onclick=async()=>{
+  menu(false);
+  try{
+   const url=await imgURL(shots[0].versions[2].f+'-p');
+   const a=create('a');a.href=url;a.download='01_Na_Zatorce_0578.png';document.body.append(a);a.click();a.remove();
+  } catch {notify('Náhled se nepodařilo stáhnout. Zkuste to znovu.')}
+ };
  $('singleTitle').textContent=labels[v]+' · JPG · '+mb(sel().len);
  if($('sets').childElementCount)return;
  labels.forEach((s,k)=>{
@@ -295,7 +303,7 @@ async function init(){
   const c=await (await fetch('./config.json')).json();api=c.api;scope=c.slug;
   key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);
   auth=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('review:'+value))))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
-  plan=JSON.parse(new TextDecoder().decode(await read(key,'plan-c.bin')));shots=plan.shots;
+  plan=JSON.parse(new TextDecoder().decode(await read(key,'plan-d.bin')));shots=plan.shots;
   $('project').textContent=plan.title;document.title=plan.title+' · FD Studio';
   $('lock').hidden=true;$('app').hidden=false;ready=true;
   jump(0,2);sync();
